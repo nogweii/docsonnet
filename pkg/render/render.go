@@ -140,7 +140,7 @@ func renderApi(api docsonnet.Fields, path string) []md.Elem {
 			fn := v.Function
 			elems = append(elems,
 				md.Headline(3, fmt.Sprintf("fn %s%s", path, fn.Name)),
-				md.CodeBlock("ts", fmt.Sprintf("%s(%s)", fn.Name, renderParams(fn.Args))),
+				md.CodeBlock("jsonnet", fmt.Sprintf("%s(%s)", fn.Name, renderParams(fn.Args))),
 				md.Text(fn.Help),
 			)
 		case v.Object != nil:
@@ -224,7 +224,6 @@ func renderParams(a []docsonnet.Argument) string {
 }
 
 func jsonParam(i interface{}) string {
-
 	d, err := json.Marshal(i)
 	if err != nil {
 		panic(err)
