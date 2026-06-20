@@ -1,10 +1,10 @@
 .PHONY: build release docs
 
 build:
-	goreleaser build --rm-dist --snapshot
+	goreleaser build --clean --snapshot
 
 release:
-	goreleaser release --rm-dist
+	goreleaser release --clean
 
 docs:
 	cd doc-util && \
