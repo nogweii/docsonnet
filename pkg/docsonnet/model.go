@@ -34,6 +34,7 @@ type Argument struct {
 	Type    Type        `json:"type"`
 	Name    string      `json:"name"`
 	Default interface{} `json:"default"`
+	Enums   []string    `json:"enums"`
 }
 
 // Value is a value of any other type than the special Object and Function types
